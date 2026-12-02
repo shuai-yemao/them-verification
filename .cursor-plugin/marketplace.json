@@ -1,0 +1,23 @@
+{
+  "name": "them-verification",
+  "owner": {
+    "name": "TNSH"
+  },
+  "metadata": {
+    "description": "THEM Verification — embedded testing, quality gates and verification Skills."
+  },
+  "plugins": [
+    {
+      "name": "mcu-workbench-verification",
+      "source": ".",
+      "description": "THEM Verification: embedded testing, quality gates, unit testing, static analysis, bug hunting, and memory analysis.",
+      "version": "1.0.0",
+      "author": {
+        "name": "TNSH"
+      },
+      "repository": "https://github.com/shuai-yemao/them-verification",
+      "license": "MIT",
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ version: "1.0.0"
 > 本规范由 tools-quality 承接为全项目代码质量基线，适用于 AI 生成、代码生成器产物、人工新增、人工修改和已有代码重审。
 > 其中命名、函数、注释和排版规则均适用于插件所有生成代码；FreeRTOS/内核源码仅作为排版基线的来源，不限定适用模块。
 > 本规范整合命名规范、头文件模板、Doxygen 注释规范、代码排版规则和通用质量原则；顶层架构以
-> [`software-layer-contract.md`](../../../../../skills/workflow/workflow-review-gate/references/software-layer-contract.md) 为唯一来源。
+> [`software-layer-contract.md`](https://github.com/shuai-yemao/them-workflow/blob/main/skills/workflow-review-gate/references/software-layer-contract.md) 为唯一来源。
 
 ## 硬性约束（违反即错误）
 
@@ -457,7 +457,7 @@ typedef struct tskTaskControlBlock
 ## 九大核心原则
 
 ### 1. 架构先行
-先读取并遵循 [`software-layer-contract.md`](../../../../../skills/workflow/workflow-review-gate/references/software-layer-contract.md)，
+先读取并遵循 [`software-layer-contract.md`](https://github.com/shuai-yemao/them-workflow/blob/main/skills/workflow-review-gate/references/software-layer-contract.md)，
 再编写或修改代码。该文件是全项目顶层架构、依赖方向和 Platform/Impl/Vendor 边界的唯一来源；本 profile
 只规定代码表达方式，不复制一套可能过时的架构设计。质量审查至少确认：
 - App 只调用 Service 公开接口；

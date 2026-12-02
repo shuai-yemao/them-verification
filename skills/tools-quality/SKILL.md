@@ -32,7 +32,7 @@ description: 负责嵌入式项目的代码质量检查与最终质量出口：�
 
 ## 路由边界
 
-本 Skill 是唯一的代码质量检查入口。它不承担链接 Map 文件解析、RAM/ROM/栈占用分析、Unity/Fake 测试编排、目标板运行观测或发布验证；这些交给 [`tools-verification`](../tools-verification/SKILL.md)、[`tools-observability`](../../../../skills/tools/tools-observability/SKILL.md)、[`tools-build`](../../../../skills/tools/tools-build/SKILL.md) 或 [`tools-release`](../../../../skills/tools/tools-release/SKILL.md)。
+本 Skill 是唯一的代码质量检查入口。它不承担链接 Map 文件解析、RAM/ROM/栈占用分析、Unity/Fake 测试编排、目标板运行观测或发布验证；这些交给 [`tools-verification`](../tools-verification/SKILL.md)、[`tools-observability`](https://github.com/shuai-yemao/them-observability/blob/main/skills/tools-observability/SKILL.md)、[`tools-build`](https://github.com/shuai-yemao/them-devops/blob/main/skills/tools-build/SKILL.md) 或 [`tools-release`](https://github.com/shuai-yemao/them-devops/blob/main/skills/tools-release/SKILL.md)。
 
 静态检查只能说明源码或配置满足检查规则，不能证明目标板运行、时序、DMA、IRQ 或硬件电平正确。需要运行时证据时，必须明确交接给验证、调试或观测流程。
 
@@ -92,7 +92,7 @@ description: 负责嵌入式项目的代码质量检查与最终质量出口：�
 
 ### 6. 代码审查与报告
 
-使用 [`capability-index.md`](references/capability-index.md) 选择详细检查表，分离报告：风格/注释、静态规则、功能风险、接口/资源所有权、ISR/DMA/并发、安全、分层和 SOLID 问题。SOLID 检查必须遵守 [`solid-code-gate.md`](../../../../skills/workflow/workflow-review-gate/references/solid-code-gate.md)，逐项记录 SRP、OCP、LSP、ISP、DIP 的适用性、代码证据、测试/检查证据和阻塞原因。代码审查可提出问题，但不擅自扩大实现范围。
+使用 [`capability-index.md`](references/capability-index.md) 选择详细检查表，分离报告：风格/注释、静态规则、功能风险、接口/资源所有权、ISR/DMA/并发、安全、分层和 SOLID 问题。SOLID 检查必须遵守 [`solid-code-gate.md`](https://github.com/shuai-yemao/them-workflow/blob/main/skills/workflow-review-gate/references/solid-code-gate.md)，逐项记录 SRP、OCP、LSP、ISP、DIP 的适用性、代码证据、测试/检查证据和阻塞原因。代码审查可提出问题，但不擅自扩大实现范围。
 
 函数审查必须逐项记录：是否足够短小、是否只做一件事、语句是否处于同一抽象层级、函数排列是否逐层下降、名称是否描述职责、参数数量是否合理、是否存在重复逻辑。无法从代码和测试证据证明时，必须标记为待补或阻塞。
 
@@ -121,4 +121,4 @@ description: 负责嵌入式项目的代码质量检查与最终质量出口：�
 - [`quality-format-check`](references/capabilities/quality-format-check/GUIDE.md)
 - [`quality-static-analysis`](references/quality-static-analysis/GUIDE.md)
 - [`quality-mode-contract.md`](references/quality-mode-contract.md)
-- [`solid-code-gate.md`](../../../../skills/workflow/workflow-review-gate/references/solid-code-gate.md)
+- [`solid-code-gate.md`](https://github.com/shuai-yemao/them-workflow/blob/main/skills/workflow-review-gate/references/solid-code-gate.md)

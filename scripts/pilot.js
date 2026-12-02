@@ -14,7 +14,7 @@ const result = createVerificationPlugin().run([
   { name: 'report-contract', execute: () => ({ passed: true }) }
 ], {
   cwd: process.cwd(),
-  command: 'node plugins/mcu-workbench-verification/scripts/pilot.js',
+  command: 'npm run pilot',
   evidenceLevel: 'host'
 });
 

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "plugin": "mcu-workbench-verification",
+  "skills": [
+    {
+      "id": "tools-verification",
+      "path": "skills/tools-verification",
+      "projection": "tools/tools-verification"
+    },
+    {
+      "id": "tools-quality",
+      "path": "skills/tools-quality",
+      "projection": "tools/tools-quality"
+    },
+    {
+      "id": "embedded-unit-test-generator",
+      "path": "skills/embedded-unit-test-generator",
+      "projection": "embedded-unit-test-generator"
+    },
+    {
+      "id": "static-analysis",
+      "path": "skills/static-analysis",
+      "projection": "static-analysis"
+    },
+    {
+      "id": "embedded-bug-hunter",
+      "path": "skills/embedded-bug-hunter",
+      "projection": "embedded-bug-hunter"
+    },
+    {
+      "id": "memory-analysis",
+      "path": "skills/memory-analysis",
+      "projection": "memory-analysis"
+    }
+  ],
+  "aliases": {
+    "quality-code-review": "tools-quality"
+  }
+}

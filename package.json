@@ -1,12 +1,26 @@
 {
   "name": "mcu-workbench-verification",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
+  "description": "THEM Verification: embedded testing, quality gates and verification Skills.",
   "main": "index.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shuai-yemao/them-verification.git"
+  },
   "scripts": {
+    "test": "jest --runInBand",
     "validate": "node scripts/validate.js",
-    "pilot": "node scripts/pilot.js",
-    "skills": "node scripts/sync-skills.js",
-    "validate-manifests": "node scripts/validate-manifests.js"
+    "validate:manifests": "node scripts/validate-manifests.js",
+    "validate:links": "node scripts/validate-links.js",
+    "sync:skills": "node scripts/sync-skills.js",
+    "pilot": "node scripts/pilot.js --out artifacts/verification-pilot"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

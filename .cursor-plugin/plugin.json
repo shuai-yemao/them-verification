@@ -1,7 +1,7 @@
 {
   "name": "mcu-workbench-verification",
   "version": "1.0.0",
-  "description": "MCU Workbench 验证、质量门禁与外部验证 Skills。",
+  "description": "THEM Verification: embedded testing, quality gates and verification Skills.",
   "skills": [
     "./skills/"
   ]
