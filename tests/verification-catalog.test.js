@@ -3,11 +3,11 @@
 const { pluginSkills, resolveSkillId } = require('../lib/skill-map');
 
 describe('Verification local Skill map', () => {
-  test('registers only six Skills with package-local paths', () => {
+  test('registers only seven Skills with package-local paths', () => {
     const ids = pluginSkills.map(({ id }) => id);
     expect(ids).toEqual([
       'tools-verification', 'tools-quality', 'embedded-unit-test-generator', 'static-analysis',
-      'embedded-bug-hunter', 'memory-analysis'
+      'embedded-bug-hunter', 'memory-analysis', 'embedded-production-test-tool'
     ]);
     expect(new Set(ids).size).toBe(ids.length);
     expect(pluginSkills.every(({ path }) => path.startsWith('skills/'))).toBe(true);

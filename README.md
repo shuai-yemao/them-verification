@@ -52,6 +52,7 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 - `static-analysis`：Cppcheck、clang-tidy 等静态分析工作流。
 - `embedded-bug-hunter`：嵌入式代码缺陷与风险审查。
 - `memory-analysis`：Map/ELF 内存占用分析。
+- `embedded-production-test-tool`：生成产线测试桌面工具的 PySide6 项目脚手架。
 - Codex 与 Cursor 单插件 manifests、本地 Skill map、manifest/link validators、测试和 pilot 报告生成。
 
 ## 更新记录
@@ -59,7 +60,7 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 ### 1.0.0 — 2026-12-02
 
 - 从冻结源提交 `98cbc31ce23fafe41393599cd817d0e37d325d19` 保留插件历史并建立独立 GitHub 仓库。
-- 随仓携带六个 Skills、本地契约 helper、Skill map、Jest 测试和校验工具；验证器不再依赖根仓库 catalog。
+- 随仓携带七个 Skills、本地契约 helper、Skill map、Jest 测试和校验工具；验证器不再依赖根仓库 catalog。
 - 将 pilot 行为测试迁入本仓；Skill 投影命令要求显式目标工程路径。
 - 增加 Codex/Cursor 单插件注册、MIT 许可证及干净克隆验证入口。
 

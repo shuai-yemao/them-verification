@@ -31,6 +31,11 @@
       "id": "memory-analysis",
       "path": "skills/memory-analysis",
       "projection": "memory-analysis"
+    },
+    {
+      "id": "embedded-production-test-tool",
+      "path": "skills/embedded-production-test-tool",
+      "projection": "embedded-production-test-tool"
     }
   ],
   "aliases": {
