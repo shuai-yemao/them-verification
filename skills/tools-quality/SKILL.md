@@ -32,7 +32,7 @@ description: 负责嵌入式项目的代码质量检查与最终质量出口：�
 
 ## 路由边界
 
-本 Skill 是唯一的代码质量检查入口。它不承担链接 Map 文件解析、RAM/ROM/栈占用分析、Unity/Fake 测试编排、目标板运行观测或发布验证；这些交给 [`tools-verification`](../tools-verification/SKILL.md)、[`tools-observability`](https://github.com/shuai-yemao/them-observability/blob/main/skills/tools-observability/SKILL.md)、[`tools-build`](https://github.com/shuai-yemao/them-devops/blob/main/skills/tools-build/SKILL.md) 或 [`tools-release`](https://github.com/shuai-yemao/them-devops/blob/main/skills/tools-release/SKILL.md)。
+本 Skill 是唯一的代码质量检查入口。它不承担链接 Map 文件解析、RAM/ROM/栈占用分析、Unity/Fake 测试编排、目标板运行观测或发布验证；这些交给 [`tools-verification`](../tools-verification/SKILL.md)、[`tools-observability`](https://github.com/shuai-yemao/them-observability/blob/main/skills/tools-observability/SKILL.md)、[`tools-build`](https://github.com/shuai-yemao/them-delivery/blob/main/skills/tools-build/SKILL.md) 或 [`tools-release`](https://github.com/shuai-yemao/them-delivery/blob/main/skills/tools-release/SKILL.md)。
 
 静态检查只能说明源码或配置满足检查规则，不能证明目标板运行、时序、DMA、IRQ 或硬件电平正确。需要运行时证据时，必须明确交接给验证、调试或观测流程。
 
