@@ -1,5 +1,5 @@
 {
-  "id": "mcu-workbench-verification",
+  "id": "them-verification",
   "version": "1.0.0",
   "description": "THEM Verification plugin for embedded testing, quality gates and verification Skills.",
   "skills": "./skills/",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "plugin": "mcu-workbench-verification",
+  "plugin": "them-verification",
   "skills": [
     {
       "id": "tools-verification",

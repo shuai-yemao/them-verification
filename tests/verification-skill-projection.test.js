@@ -26,7 +26,7 @@ describe('Verification Skill projection CLI', () => {
       expect(fs.existsSync(skillPath)).toBe(true);
       expect(fs.existsSync(markerPath)).toBe(true);
       const marker = JSON.parse(fs.readFileSync(markerPath, 'utf8'));
-      expect(marker.plugin).toBe('mcu-workbench-verification');
+      expect(marker.plugin).toBe('them-verification');
       expect(marker.projectRoot).toBe(projectRoot);
       expect(validateSkillLinks({ root: path.join(projectRoot, 'skills'), boundaryRoot: path.join(projectRoot, 'skills') }).summary.errors).toBe(0);
     } finally {

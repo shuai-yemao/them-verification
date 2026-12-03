@@ -47,7 +47,7 @@ function createVerificationReport(result) {
     const failure = item.passed ? '' : `<failure message="${escapeXml(item.error || 'failed')}">${escapeXml(item.error || 'failed')}</failure>`;
     return `<testcase name="${escapeXml(item.name)}" time="${item.durationMs / 1000}">${failure}</testcase>`;
   }).join('');
-  const junit = `<testsuite name="mcu-workbench-verification" tests="${result.cases.length}" failures="${failures.length}">${junitCases}</testsuite>`;
+  const junit = `<testsuite name="them-verification" tests="${result.cases.length}" failures="${failures.length}">${junitCases}</testsuite>`;
   const markdown = ['# Verification Pilot Report', '', `- Status: **${json.status}**`,
     '- Evidence level: `' + result.evidence.evidenceLevel + '`', '- cwd: `' + result.evidence.cwd + '`',
     '- command: `' + result.evidence.command + '`', '', '| Case | Result | Error |', '|---|---|---|',

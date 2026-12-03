@@ -2,7 +2,7 @@
 
 THEM 是 **TNSH's Embedded** 的缩写。THEM Verification 为嵌入式软件项目提供单元测试、静态分析、缺陷排查、内存分析和验证流程 Skills。
 
-此仓库由 MCU Workbench 的 `mcu-workbench-verification` 插件拆分而来，保留原 plugin ID 和六个 Skill ID。Skills、最小契约 helper、Skill map、测试和校验工具都随本仓库独立维护。
+此仓库由 MCU Workbench 的 `them-verification` 插件拆分而来，保留原 plugin ID 和六个 Skill ID。Skills、最小契约 helper、Skill map、测试和校验工具都随本仓库独立维护。
 
 ## 安装与更新
 
@@ -10,7 +10,7 @@ THEM 是 **TNSH's Embedded** 的缩写。THEM Verification 为嵌入式软件项
 
 ```sh
 codex plugin marketplace add shuai-yemao/them-verification
-codex plugin add mcu-workbench-verification@them-verification
+codex plugin add them-verification@them-verification
 ```
 
 Codex source 只注册本插件。可使用 `codex plugin marketplace upgrade them-verification` 刷新 GitHub 来源，再通过 Codex 插件管理更新。

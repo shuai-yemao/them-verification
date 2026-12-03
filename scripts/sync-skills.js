@@ -197,7 +197,7 @@ function syncSkills(options = {}) {
       installed.push(mapping.id);
     }
     fs.mkdirSync(path.dirname(markerPath), { recursive: true });
-    fs.writeFileSync(markerPath, `${JSON.stringify({ plugin: 'mcu-workbench-verification', projectRoot, source, skills: mappings.map(({ id }) => id), generatedFiles }, null, 2)}\n`, 'utf8');
+    fs.writeFileSync(markerPath, `${JSON.stringify({ plugin: 'them-verification', projectRoot, source, skills: mappings.map(({ id }) => id), generatedFiles }, null, 2)}\n`, 'utf8');
   } catch (error) {
     for (const id of installed.reverse()) {
       const mapping = mappings.find((item) => item.id === id);

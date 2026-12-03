@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "mcu-workbench-verification",
+      "name": "them-verification",
       "source": {
         "source": "url",
         "url": "https://github.com/shuai-yemao/them-verification"

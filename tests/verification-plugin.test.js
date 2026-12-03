@@ -5,7 +5,7 @@ const { validateDescriptor } = require('../lib/contracts');
 
 describe('verification plugin package', () => {
   test('exposes a valid verification descriptor', () => {
-    expect(descriptor.id).toBe('mcu-workbench-verification');
+    expect(descriptor.id).toBe('them-verification');
     expect(validateDescriptor(descriptor).valid).toBe(true);
   });
 
