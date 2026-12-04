@@ -67,3 +67,9 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 ## 许可证
 
 本仓库采用 [MIT License](LICENSE)。
+
+## Core Skill commands
+
+Cursor: /use-verify-embedded-bug-hunter, /use-verify-embedded-unit-test-generator, /use-verify-static-analysis, /use-verify-tools-quality, /use-verify-tools-verification
+
+Codex: invoke $embedded-bug-hunter, $embedded-unit-test-generator, $static-analysis, $tools-quality, $tools-verification

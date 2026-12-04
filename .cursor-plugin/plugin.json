@@ -4,5 +4,6 @@
   "description": "THEM Verification: embedded testing, quality gates and verification Skills.",
   "skills": [
     "./skills/"
-  ]
+  ],
+  "commands": "./commands/"
 }
