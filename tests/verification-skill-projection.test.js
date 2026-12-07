@@ -21,7 +21,7 @@ describe('Verification Skill projection CLI', () => {
     try {
       const result = spawnSync(process.execPath, [syncScript, '--project-root', projectRoot], { cwd: root, encoding: 'utf8' });
       expect(result.status).toBe(0);
-      const skillPath = path.join(projectRoot, 'skills', 'tools', 'tools-quality', 'SKILL.md');
+      const skillPath = path.join(projectRoot, 'skills', 'embedded-unit-test-generator', 'SKILL.md');
       const markerPath = path.join(projectRoot, 'skills', '.them-verification-projections.json');
       expect(fs.existsSync(skillPath)).toBe(true);
       expect(fs.existsSync(markerPath)).toBe(true);

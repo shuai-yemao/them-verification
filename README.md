@@ -2,7 +2,7 @@
 
 THEM 是 **TNSH's Embedded** 的缩写。THEM Verification 为嵌入式软件项目提供单元测试、静态分析、缺陷排查、内存分析和验证流程 Skills。
 
-此仓库由 MCU Workbench 的 `them-verification` 插件拆分而来，保留原 plugin ID 和六个 Skill ID。Skills、最小契约 helper、Skill map、测试和校验工具都随本仓库独立维护。
+此仓库由 MCU Workbench 的 `them-verification` 插件拆分而来，保留原 plugin ID 和五个 Skill ID。Skills、最小契约 helper、Skill map、测试和校验工具都随本仓库独立维护。
 
 ## 安装与更新
 
@@ -46,8 +46,6 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 
 ## 已实现功能
 
-- `tools-verification`：工程级主机测试、构建、内存与目标验证编排。
-- `tools-quality`：代码质量、格式、注释和审查门禁。
 - `embedded-unit-test-generator`：C/C++ 模块和嵌入式逻辑单元测试生成。
 - `static-analysis`：Cppcheck、clang-tidy 等静态分析工作流。
 - `embedded-bug-hunter`：嵌入式代码缺陷与风险审查。
@@ -60,7 +58,7 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 ### 1.0.0 — 2026-12-02
 
 - 从冻结源提交 `98cbc31ce23fafe41393599cd817d0e37d325d19` 保留插件历史并建立独立 GitHub 仓库。
-- 随仓携带七个 Skills、本地契约 helper、Skill map、Jest 测试和校验工具；验证器不再依赖根仓库 catalog。
+- 随仓携带五个 Skills、本地契约 helper、Skill map、Jest 测试和校验工具；验证器不再依赖根仓库 catalog。
 - 将 pilot 行为测试迁入本仓；Skill 投影命令要求显式目标工程路径。
 - 增加 Codex/Cursor 单插件注册、MIT 许可证及干净克隆验证入口。
 
@@ -70,6 +68,6 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 
 ## Core Skill commands
 
-Cursor: /use-verify-embedded-bug-hunter, /use-verify-embedded-unit-test-generator, /use-verify-static-analysis, /use-verify-tools-quality, /use-verify-tools-verification
+Cursor: /use-verify-embedded-bug-hunter, /use-verify-embedded-unit-test-generator, /use-verify-static-analysis
 
-Codex: invoke $embedded-bug-hunter, $embedded-unit-test-generator, $static-analysis, $tools-quality, $tools-verification
+Codex: invoke $embedded-bug-hunter, $embedded-unit-test-generator, $static-analysis

@@ -11,8 +11,6 @@ describe('verification plugin package', () => {
 
   test('declares canonical and assigned external Skills', () => {
     expect(createVerificationPlugin().sourceSkills).toEqual([
-      'tools-quality',
-      'tools-verification',
       'embedded-unit-test-generator',
       'static-analysis',
       'embedded-bug-hunter',

@@ -14,7 +14,7 @@ const errors = [...validateManifests().errors];
 const checked = validateDescriptor(descriptor);
 if (!checked.valid) errors.push(...checked.errors);
 if (skillMap.plugin !== descriptor.id) errors.push('skill-map plugin ID differs from descriptor');
-if (!Array.isArray(skillMap.skills) || skillMap.skills.length !== 7) errors.push('expected seven mapped Skills');
+if (!Array.isArray(skillMap.skills) || skillMap.skills.length !== 5) errors.push('expected five mapped Skills');
 const ids = new Set();
 for (const skill of skillMap.skills || []) {
   if (!skill || typeof skill.id !== 'string' || ids.has(skill.id)) {

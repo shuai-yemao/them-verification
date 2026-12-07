@@ -20,8 +20,8 @@ describe('Verification bundled Skills', () => {
     expect(fs.readFileSync(file, 'utf8')).toMatch(new RegExp(`^name: ${skillId}$`, 'm'));
   });
 
-  test('maps exactly the seven Skills shipped by this package', () => {
-    expect(pluginSkills).toHaveLength(7);
+  test('maps exactly the five Skills shipped by this package', () => {
+    expect(pluginSkills).toHaveLength(5);
     expect(pluginSkills.every((skill) => fs.existsSync(path.join(root, skill.path, 'SKILL.md')))).toBe(true);
   });
 });

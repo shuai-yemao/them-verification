@@ -7,12 +7,13 @@ const path = require('path');
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
 const SOURCE_ID = 'https://github.com/shuai-yemao/them-verification';
 const SKILL_MAPPINGS = [
-  { id: 'tools-verification', projection: 'tools/tools-verification' },
-  { id: 'tools-quality', projection: 'tools/tools-quality' },
   { id: 'embedded-unit-test-generator', projection: 'embedded-unit-test-generator' },
   { id: 'static-analysis', projection: 'static-analysis' },
   { id: 'embedded-bug-hunter', projection: 'embedded-bug-hunter' },
   { id: 'memory-analysis', projection: 'memory-analysis' }
+];
+const RETIRED_SKILL_MAPPINGS = [
+  { id: 'tools-quality', projection: 'tools/tools-quality' }
 ];
 
 function collectFiles(root) {
@@ -27,6 +28,13 @@ function collectFiles(root) {
 
 function hashFile(filePath) {
   return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+}
+
+function sameHashMap(left, right) {
+  const leftKeys = Object.keys(left || {}).sort();
+  const rightKeys = Object.keys(right || {}).sort();
+  return leftKeys.length === rightKeys.length
+    && leftKeys.every((key, index) => key === rightKeys[index] && left[key] === right[key]);
 }
 
 function isWithin(root, target) {
@@ -102,6 +110,7 @@ function syncSkills(options = {}) {
   const baselineHashes = options.baselineHashes || {};
   let previousGeneratedFiles;
   let previousSkillIds = [];
+  const retiredBackups = [];
   if (!isWithin(projectRoot, projectionRoot) || !isWithin(projectRoot, markerPath)) {
     throw new Error('Projection path escaped project root.');
   }
@@ -118,12 +127,13 @@ function syncSkills(options = {}) {
   if (markerExists) {
     const marker = JSON.parse(fs.readFileSync(markerPath, 'utf8'));
     const mappingIds = new Set(mappings.map(({ id }) => id));
-    if (marker.source !== source || !Array.isArray(marker.skills) || marker.skills.some((id) => !mappingIds.has(id))) {
+    const knownIds = new Set([...mappingIds, ...RETIRED_SKILL_MAPPINGS.map(({ id }) => id)]);
+    if (marker.source !== source || !Array.isArray(marker.skills) || marker.skills.some((id) => !knownIds.has(id))) {
       throw new Error('Projection marker does not match THEM Verification.');
     }
     previousSkillIds = marker.skills;
-    const previousMappings = mappings.filter(({ id }) => previousSkillIds.includes(id));
-    if (JSON.stringify(currentProjectionHashes(projectRoot, previousMappings)) !== JSON.stringify(marker.generatedFiles)) {
+    const previousMappings = [...mappings, ...RETIRED_SKILL_MAPPINGS].filter(({ id }) => previousSkillIds.includes(id));
+    if (!sameHashMap(currentProjectionHashes(projectRoot, previousMappings), marker.generatedFiles)) {
       throw new Error('Refusing to overwrite a modified projection.');
     }
     previousGeneratedFiles = marker.generatedFiles;
@@ -174,7 +184,7 @@ function syncSkills(options = {}) {
     }
   }
 
-  if (markerExists && JSON.stringify(generatedFiles) === JSON.stringify(previousGeneratedFiles)) {
+  if (markerExists && sameHashMap(generatedFiles, previousGeneratedFiles)) {
     fs.rmSync(stageRoot, { recursive: true, force: true });
     fs.rmSync(backupRoot, { recursive: true, force: true });
     return { status: 'unchanged', markerPath };
@@ -196,6 +206,15 @@ function syncSkills(options = {}) {
       fs.renameSync(staged, target);
       installed.push(mapping.id);
     }
+    for (const mapping of RETIRED_SKILL_MAPPINGS.filter(({ id }) => previousSkillIds.includes(id))) {
+      const target = path.join(projectRoot, 'skills', mapping.projection);
+      const backup = path.join(backupRoot, mapping.projection);
+      if (fs.existsSync(target)) {
+        fs.mkdirSync(path.dirname(backup), { recursive: true });
+        fs.renameSync(target, backup);
+        retiredBackups.push({ target, backup });
+      }
+    }
     fs.mkdirSync(path.dirname(markerPath), { recursive: true });
     fs.writeFileSync(markerPath, `${JSON.stringify({ plugin: 'them-verification', projectRoot, source, skills: mappings.map(({ id }) => id), generatedFiles }, null, 2)}\n`, 'utf8');
   } catch (error) {
@@ -206,6 +225,9 @@ function syncSkills(options = {}) {
     for (const id of backedUp.reverse()) {
       const mapping = mappings.find((item) => item.id === id);
       fs.renameSync(path.join(backupRoot, mapping.projection), path.join(projectRoot, 'skills', mapping.projection));
+    }
+    for (const { target, backup } of retiredBackups.reverse()) {
+      if (fs.existsSync(backup)) fs.renameSync(backup, target);
     }
     throw error;
   } finally {
@@ -229,4 +251,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { SKILL_MAPPINGS, syncSkills };
+module.exports = { SKILL_MAPPINGS, RETIRED_SKILL_MAPPINGS, syncSkills };

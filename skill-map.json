@@ -3,16 +3,6 @@
   "plugin": "them-verification",
   "skills": [
     {
-      "id": "tools-verification",
-      "path": "skills/tools-verification",
-      "projection": "tools/tools-verification"
-    },
-    {
-      "id": "tools-quality",
-      "path": "skills/tools-quality",
-      "projection": "tools/tools-quality"
-    },
-    {
       "id": "embedded-unit-test-generator",
       "path": "skills/embedded-unit-test-generator",
       "projection": "embedded-unit-test-generator"
@@ -38,7 +28,5 @@
       "projection": "embedded-production-test-tool"
     }
   ],
-  "aliases": {
-    "quality-code-review": "tools-quality"
-  }
+  "aliases": {}
 }

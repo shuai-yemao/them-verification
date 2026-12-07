@@ -3,7 +3,7 @@
 const { validateDescriptor } = require('./lib/contracts');
 const descriptor = require('./descriptor.json');
 const sourceSkills = [
-  'tools-quality', 'tools-verification', 'embedded-unit-test-generator', 'static-analysis',
+  'embedded-unit-test-generator', 'static-analysis',
   'embedded-bug-hunter', 'memory-analysis'
 ];
 
