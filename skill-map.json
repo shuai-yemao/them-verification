@@ -26,6 +26,11 @@
       "id": "embedded-production-test-tool",
       "path": "skills/embedded-production-test-tool",
       "projection": "embedded-production-test-tool"
+    },
+    {
+      "id": "embedded-test-documentation",
+      "path": "skills/embedded-test-documentation",
+      "projection": "embedded-test-documentation"
     }
   ],
   "aliases": {}

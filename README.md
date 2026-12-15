@@ -2,7 +2,7 @@
 
 THEM 是 **TNSH's Embedded** 的缩写。THEM Verification 为嵌入式软件项目提供单元测试、静态分析、缺陷排查、内存分析和验证流程 Skills。
 
-此仓库由 MCU Workbench 的 `them-verification` 插件拆分而来，保留原 plugin ID 和五个 Skill ID。Skills、最小契约 helper、Skill map、测试和校验工具都随本仓库独立维护。
+此仓库由 MCU Workbench 的 `them-verification` 插件拆分而来，保留原 plugin ID，并独立维护六个 Skill ID。Skills、最小契约 helper、Skill map、测试和校验工具都随本仓库独立维护。
 
 ## 安装与更新
 
@@ -51,6 +51,7 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 - `embedded-bug-hunter`：嵌入式代码缺陷与风险审查。
 - `memory-analysis`：Map/ELF 内存占用分析。
 - `embedded-production-test-tool`：生成产线测试桌面工具的 PySide6 项目脚手架。
+- `embedded-test-documentation`：编写系统、集成和产品验收层级的测试计划与测试报告；单元测试仍由 `embedded-unit-test-generator` 负责。
 - Codex 与 Cursor 单插件 manifests、本地 Skill map、manifest/link validators、测试和 pilot 报告生成。
 
 ## 更新记录
