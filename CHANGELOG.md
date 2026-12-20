@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.2.0 · 2026-12-20
+
+- c403c1c6 feat(codex): add THEM verification branding, Chinese prompts and skill guides
+
 ## 1.1.1 · 2026-12-20
 
 - 7266b03c fix(devops): verify the exact bot PR check and dispatch publication after main CI

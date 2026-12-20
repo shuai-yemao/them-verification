@@ -11,7 +11,7 @@
       "name": "them-verification",
       "source": ".",
       "description": "THEM Verification: embedded testing, quality gates, unit testing, static analysis, bug hunting, and memory analysis.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": {
         "name": "TNSH"
       },
