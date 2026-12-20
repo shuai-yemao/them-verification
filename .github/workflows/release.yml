@@ -1,0 +1,158 @@
+name: Release Plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "prepare 创建候选 PR，recover 仅补登 main 的发布"
+        type: choice
+        options: [prepare, recover]
+        default: prepare
+        required: true
+      bump:
+        description: "版本升级类型（recover 忽略）"
+        type: choice
+        options: [patch, minor, major, auto]
+        default: patch
+        required: true
+      source_sha:
+        description: "develop 完整提交 SHA，留空取最新。recover 时填写 main SHA"
+        type: string
+        required: false
+      dry_run:
+        description: "只模拟，不写入仓库、标签或 Release"
+        type: boolean
+        default: true
+        required: true
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+env:
+  MODE: ${{ vars.RELEASE_MODE || 'manual' }}
+
+jobs:
+  preview:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.operation == 'prepare') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'develop' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion == 'success' && vars.RELEASE_MODE == 'auto'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      source: ${{ steps.plan.outputs.source }}
+      tree: ${{ steps.plan.outputs.tree }}
+      date: ${{ steps.plan.outputs.date }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Compute and export candidate
+        id: plan
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && 'manual' || 'auto' }}
+          SOURCE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || inputs.source_sha }}
+          BUMP: ${{ inputs.bump || 'auto' }}
+          EXPORT_DIR: ${{ runner.temp }}/candidate
+        run: node scripts/release.js preview
+      - name: Validate exported candidate without write credentials
+        working-directory: ${{ runner.temp }}/candidate
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run validate
+          npm run validate:manifests
+          npm run validate:links
+
+  candidate:
+    needs: preview
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) ||
+      (github.event_name == 'workflow_run' && vars.RELEASE_MODE == 'auto')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: workflow-release-write
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Rebuild from trusted main and open release PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && 'manual' || 'auto' }}
+          BUMP: ${{ inputs.bump || 'auto' }}
+          SOURCE_SHA: ${{ needs.preview.outputs.source }}
+          EXPECTED_TREE: ${{ needs.preview.outputs.tree }}
+          PLAN_DATE: ${{ needs.preview.outputs.date }}
+        run: node scripts/release.js open
+
+  recovery-preview:
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' &&
+      inputs.operation == 'recover' && inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify recovery without writes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ inputs.source_sha }}
+          RECOVERY: 'true'
+          DRY_RUN: 'true'
+        run: node scripts/release.js publish
+
+  publish:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.operation == 'recover' && inputs.dry_run == false) ||
+      (github.event_name == 'workflow_run' && contains(fromJSON('["push","workflow_dispatch"]'), github.event.workflow_run.event) &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion == 'success'))
+    concurrency:
+      group: workflow-release-write
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify merge, successful CI and release provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || inputs.source_sha }}
+          RECOVERY: ${{ github.event_name == 'workflow_dispatch' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: node scripts/release.js publish

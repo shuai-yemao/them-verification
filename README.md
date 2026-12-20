@@ -1,5 +1,7 @@
 # THEM Verification
 
+**当前版本 1.0.0** · [自动发布与恢复](docs/release.md)
+
 THEM 是 **TNSH's Embedded** 的缩写。THEM Verification 为嵌入式软件项目提供单元测试、静态分析、缺陷排查、内存分析和验证流程 Skills。
 
 此仓库由 MCU Workbench 的 `them-verification` 插件拆分而来，保留原 plugin ID，并独立维护六个 Skill ID。Skills、最小契约 helper、Skill map、测试和校验工具都随本仓库独立维护。
