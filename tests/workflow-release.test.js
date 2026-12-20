@@ -245,3 +245,12 @@ test('robot merges only verified auto PRs and schedules main CI', () => {
   expect(script).not.toContain('--admin');
   expect(read('.github/workflows/ci.yml')).toContain('workflow_dispatch:');
 });
+
+test('only the exact same-repo bot PR may request its required CI run', () => {
+  const script = yaml.safeLoad(read('.github/workflows/merge.yml')).jobs.merge.steps.at(-1).run;
+  for (const guard of ['.user.login == "github-actions[bot]"', '.head.repo.full_name == $r',
+    '.head.sha == $h', '.base.sha == $b', 'event=pull_request', '.actor.login == "github-actions[bot]"',
+    'actions/runs/$id/approve', '[[ "$result" == success ]]']) expect(script).toContain(guard);
+  expect(script.indexOf('actions/runs/$id/approve')).toBeLessThan(script.indexOf('pulls/$number/merge'));
+  expect(script).not.toContain('gh workflow run ci.yml --ref "$branch"');
+});
