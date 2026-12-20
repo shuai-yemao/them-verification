@@ -1,4 +1,4 @@
 interface:
-  display_name: "Embedded Test Desktop-App"
-  short_description: "Generate a generic PySide6 desktop scaffold."
-  default_prompt: "Use $embedded-production-test-tool to generate a generic PySide6 desktop application scaffold. Use the bundled create_pyside6_scaffold.py script and report the generated path plus next commands. Do not produce development-solution reports or hardware-specific plans as part of this skill."
+  display_name: "产测桌面工具"
+  short_description: "用随附脚本生成通用 PySide6 桌面应用骨架。"
+  default_prompt: "使用 $embedded-production-test-tool 用随附的 create_pyside6_scaffold.py 生成通用 PySide6 桌面应用骨架，报告输出路径和后续命令，不生成硬件方案。"

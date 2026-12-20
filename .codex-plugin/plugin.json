@@ -1,6 +1,39 @@
 {
   "name": "them-verification",
   "version": "1.1.1",
-  "description": "THEM Verification: embedded testing, quality gates and verification Skills.",
-  "skills": "./skills/"
+  "description": "THEM Verification 补齐边界用例，分析静态告警与固件内存占用。",
+  "author": {
+    "name": "TNSH"
+  },
+  "homepage": "https://github.com/shuai-yemao/them-verification#readme",
+  "repository": "https://github.com/shuai-yemao/them-verification",
+  "license": "MIT",
+  "keywords": [
+    "THEM",
+    "verification",
+    "embedded",
+    "单元测试",
+    "静态分析",
+    "内存分析"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "THEM Verification",
+    "developerName": "TNSH",
+    "websiteURL": "https://github.com/shuai-yemao/them-verification",
+    "category": "Developer Tools",
+    "screenshots": [
+      "./assets/previews/verification.png"
+    ],
+    "shortDescription": "补齐边界用例，分析静态告警与固件内存占用。",
+    "longDescription": "根据函数契约生成单元测试，结合静态检查报告和代码定位可能的缺陷。读取链接映射文件，解释 RAM 与 Flash 占用变化。整理系统测试文档，区分已执行的检查、未运行用例和待上板验证项。",
+    "defaultPrompt": [
+      "为这个函数设计正常、边界和异常输入用例，标明预期结果与未执行项。",
+      "对照两份 map 文件，列出 RAM 和 Flash 增量最大的段及对应符号。",
+      "根据需求和已有测试记录整理系统测试矩阵，标出尚无证据的验收条件。"
+    ],
+    "brandColor": "#15834E",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
 }
