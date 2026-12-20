@@ -1,0 +1,7 @@
+interface:
+  display_name: "系统级测试文档"
+  short_description: "编写系统、集成和产品验收测试计划与报告。"
+  default_prompt: "使用 $embedded-test-documentation 为系统/集成/产品验收生成可追溯的测试计划或基于真实执行证据整理测试报告；不要将未执行测试写成通过。"
+
+policy:
+  allow_implicit_invocation: true

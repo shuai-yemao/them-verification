@@ -1,0 +1,58 @@
+name: Merge verified candidate
+on:
+  workflow_run:
+    workflows: [Release Plugin]
+    types: [completed]
+    branches: [main]
+permissions: {}
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      vars.RELEASE_MODE == 'auto' && vars.RELEASE_AUTO_MERGE == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release provenance and request a protected merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER_RUN: ${{ github.event.workflow_run.id }}
+          BASE: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          branch="codex/release/auto/$OWNER_RUN"
+          number=$(gh api "$repo/pulls?state=open&base=main&head=$GITHUB_REPOSITORY_OWNER:$branch" --jq '.[0].number // empty')
+          if [[ -z "$number" ]]; then echo 'No auto candidate'; exit 0; fi
+          [[ "$GITHUB_SHA" == "$BASE" ]]
+          head=$(gh api "$repo/pulls/$number" --jq .head.sha)
+          [[ "$(git rev-parse "origin/$branch")" == "$head" ]]
+          [[ "$(git rev-parse "$head^1")" == "$BASE" ]]
+          [[ "$(git rev-parse "$head^2")" == "$(git rev-parse origin/develop)" ]]
+          [[ "$(gh api "$repo/actions/runs/$OWNER_RUN/jobs" --jq '.jobs[]|select(.name=="candidate")|.conclusion')" == success ]]
+          # Run only main's verifier here. The candidate executes on a read-only runner.
+          tree=$(git rev-parse "$head^{tree}")
+          merge=$(git -c user.name=verify -c user.email=verify@example.invalid commit-tree "$tree" -p "$BASE" -p "$head" -m verify)
+          GITHUB_SHA="$merge" GITHUB_HEAD_REF="$branch" GITHUB_BASE_REF=main PR_HEAD="$head" PR_BASE="$BASE" PR_REPO="$GITHUB_REPOSITORY" node scripts/release.js check-pr
+          gh workflow run ci.yml --ref "$branch"
+          for i in {1..60}; do
+            result=$(gh api "$repo/actions/workflows/ci.yml/runs?head_sha=$head&event=workflow_dispatch" --jq '.workflow_runs[0].conclusion // empty')
+            if [[ -n "$result" ]]; then break; fi
+            sleep 8
+          done
+          [[ "$result" == success ]]
+          [[ "$(gh api "$repo/branches/main" --jq '.protected and (.protection.required_status_checks.contexts | index("validate") != null)')" == true ]]
+          [[ "$(gh api "$repo/branches/main" --jq .commit.sha)" == "$BASE" ]]
+          [[ "$(gh api "$repo/branches/develop" --jq .commit.sha)" == "$(git rev-parse "$head^2")" ]]
+          # GitHub enforces required checks and reviews. Never use an admin override.
+          gh api --method PUT "$repo/pulls/$number/merge" -f sha="$head" -f merge_method=merge | jq -e '.merged == true'
+          gh workflow run ci.yml --ref main

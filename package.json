@@ -1,6 +1,6 @@
 {
-  "name": "mcu-workbench-verification",
-  "version": "1.0.0",
+  "name": "them-verification",
+  "version": "1.1.0",
   "private": false,
   "description": "THEM Verification: embedded testing, quality gates and verification Skills.",
   "main": "index.js",
@@ -18,7 +18,8 @@
     "pilot": "node scripts/pilot.js --out artifacts/verification-pilot"
   },
   "devDependencies": {
-    "jest": "^29.7.0"
+    "jest": "^29.7.0",
+    "js-yaml": "3.15.2"
   },
   "engines": {
     "node": ">=18"
