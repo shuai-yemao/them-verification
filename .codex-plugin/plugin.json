@@ -1,6 +1,6 @@
 {
-  "name": "mcu-workbench-verification",
-  "version": "1.0.0",
+  "name": "them-verification",
+  "version": "1.1.0",
   "description": "THEM Verification: embedded testing, quality gates and verification Skills.",
   "skills": "./skills/"
 }

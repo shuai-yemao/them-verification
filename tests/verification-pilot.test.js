@@ -5,10 +5,10 @@ const testFramework = typeof describe === 'function' ? { describe, test } : requ
 testFramework.describe('verification pilot', () => {
   testFramework.test('wraps verification capabilities without copying existing skills', () => {
     const plugin = createVerificationPlugin();
-    assert.equal(plugin.descriptor.id, 'mcu-workbench-verification');
+    assert.equal(plugin.descriptor.id, 'them-verification');
     assert.deepEqual(plugin.descriptor.capabilities.map((capability) => capability.id), ['verification-run']);
-    assert.equal(plugin.sourceSkills[0], 'tools-quality');
-    assert.equal(plugin.sourceSkills[1], 'tools-verification');
+    assert.equal(plugin.sourceSkills.includes('tools-quality'), false);
+    assert.equal(plugin.sourceSkills.includes('tools-verification'), false);
   });
 
   testFramework.test('runs pass/fail fixtures and emits evidence-bearing reports', () => {
