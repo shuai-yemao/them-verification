@@ -12,7 +12,7 @@ jobs:
       github.event.workflow_run.head_repository.full_name == github.repository &&
       vars.RELEASE_MODE == 'auto' && vars.RELEASE_AUTO_MERGE == 'enabled'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 22
     permissions:
       actions: write
       contents: write
@@ -43,10 +43,28 @@ jobs:
           tree=$(git rev-parse "$head^{tree}")
           merge=$(git -c user.name=verify -c user.email=verify@example.invalid commit-tree "$tree" -p "$BASE" -p "$head" -m verify)
           GITHUB_SHA="$merge" GITHUB_HEAD_REF="$branch" GITHUB_BASE_REF=main PR_HEAD="$head" PR_BASE="$BASE" PR_REPO="$GITHUB_REPOSITORY" node scripts/release.js check-pr
-          gh workflow run ci.yml --ref "$branch"
+          # Only start this repository's read-only CI for the exact release PR.
+          pr=$(gh api "$repo/pulls/$number")
+          jq -e --arg h "$head" --arg b "$BASE" --arg r "$GITHUB_REPOSITORY" '
+            .state == "open" and .user.login == "github-actions[bot]" and
+            .head.repo.full_name == $r and .head.sha == $h and
+            .base.ref == "main" and .base.sha == $b' <<< "$pr" >/dev/null
+          for i in {1..15}; do
+            run=$(gh api "$repo/actions/workflows/ci.yml/runs?head_sha=$head&event=pull_request" |
+              jq -c --arg r "$GITHUB_REPOSITORY" --arg b "$branch" '
+              [.workflow_runs[] | select(.head_repository.full_name == $r and
+                .head_branch == $b and .actor.login == "github-actions[bot]")][0] // empty')
+            if [[ -n "$run" ]]; then break; fi
+            sleep 4
+          done
+          [[ -n "$run" ]]
+          id=$(jq -r .id <<< "$run")
+          if [[ "$(jq -r .conclusion <<< "$run")" == action_required ]]; then
+            gh api --method POST "$repo/actions/runs/$id/approve"
+          fi
           for i in {1..60}; do
-            result=$(gh api "$repo/actions/workflows/ci.yml/runs?head_sha=$head&event=workflow_dispatch" --jq '.workflow_runs[0].conclusion // empty')
-            if [[ -n "$result" ]]; then break; fi
+            result=$(gh api "$repo/actions/runs/$id" --jq '.conclusion // empty')
+            if [[ -n "$result" && "$result" != action_required ]]; then break; fi
             sleep 8
           done
           [[ "$result" == success ]]
@@ -54,5 +72,15 @@ jobs:
           [[ "$(gh api "$repo/branches/main" --jq .commit.sha)" == "$BASE" ]]
           [[ "$(gh api "$repo/branches/develop" --jq .commit.sha)" == "$(git rev-parse "$head^2")" ]]
           # GitHub enforces required checks and reviews. Never use an admin override.
-          gh api --method PUT "$repo/pulls/$number/merge" -f sha="$head" -f merge_method=merge | jq -e '.merged == true'
+          merged=$(gh api --method PUT "$repo/pulls/$number/merge" -f sha="$head" -f merge_method=merge | jq -er 'select(.merged == true) | .sha')
+          [[ "$merged" =~ ^[0-9a-f]{40}$ ]]
           gh workflow run ci.yml --ref main
+          for i in {1..60}; do
+            result=$(gh api "$repo/actions/workflows/ci.yml/runs?head_sha=$merged&branch=main&event=workflow_dispatch" --jq '.workflow_runs[0].conclusion // empty')
+            if [[ -n "$result" ]]; then break; fi
+            sleep 8
+          done
+          [[ "$result" == success ]]
+          [[ "$(gh api "$repo/branches/main" --jq .commit.sha)" == "$merged" ]]
+          # Explicit handoff avoids depending on a further nested workflow_run event.
+          gh workflow run release.yml --ref main -f operation=recover -f source_sha="$merged" -f dry_run=false

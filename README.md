@@ -1,6 +1,6 @@
 # THEM Verification
 
-**当前版本 1.1.0** · [自动发布与恢复](docs/release.md)
+**当前版本 1.1.1** · [自动发布与恢复](docs/release.md)
 
 THEM 是 **TNSH's Embedded** 的缩写。THEM Verification 为嵌入式软件项目提供单元测试、静态分析、缺陷排查、内存分析和验证流程 Skills。
 
