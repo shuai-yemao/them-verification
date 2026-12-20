@@ -40,8 +40,8 @@
 
 1. **Settings → Branches / Rules → Rulesets**：保护 main，要求通过 PR 合并、必需检查 `validate`、合并前与目标分支保持最新，禁止强推。允许 merge commit，避免线性历史或压缩合并。保护 develop 和工作流文件的写权限，仅信任维护者。保护 `v*` 标签免于覆盖或删除，同时允许发布任务新建标签。
 2. **Settings → Actions → General**：允许所用的官方 Actions。保持默认令牌只读，各任务单独请求权限。若使用内置 GITHUB_TOKEN 创建 PR，需允许 GitHub Actions 创建 PR。此权限选项还涉及审核能力，请按组织策略决定，流程不会给自己审批。分支保护或策略不满足时停止，禁止临时绕过。
-3. 自动合并只使用内置临时令牌。merge.yml 核对候选来源，显式调度只读 CI，通过后按精确 SHA 请求受保护合并并再次调度 main CI。权限不足或检查失败时保留 PR。
-4. GitHub 为避免循环，内置令牌发起的事件不一定再次触发 CI。使用默认令牌时，必要时人工批准 PR 检查，由维护者手动合并。参考 [GitHub 触发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)。
+3. 自动合并只使用内置临时令牌。merge.yml 核对候选来源，匹配同仓机器人 PR 的确切提交和只读 CI，必要时请求运行该检查，通过后按精确 SHA 请求受保护合并并再次调度 main CI。权限不足或检查失败时保留 PR。
+4. GitHub 为避免循环，内置令牌发起的事件不一定再次触发 CI。手动模式下由维护者批准运行并合并。自动模式只请求启动经过来源核验的机器人 PR 检查，不批准代码审查。参考 [GitHub 触发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)。
 
 自动定版根据上次正式 main 至候选之间的非合并提交计算。含 `!` 或 `BREAKING CHANGE:` 优先 Major，其次 `feat:` 为 Minor，其他规范提交（含纯文档）为 Patch。无法分类则停止，改用手动选择。一次只处理一个候选，期间新提交保留到下一轮。发布完成后通过常规 PR 将 main 合回 develop，避免版本、README 和更新日志冲突。
 
