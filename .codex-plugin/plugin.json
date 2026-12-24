@@ -1,6 +1,6 @@
 {
   "name": "them-verification",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "THEM Verification 补齐边界用例，分析静态告警与固件内存占用。",
   "author": {
     "name": "TNSH"
