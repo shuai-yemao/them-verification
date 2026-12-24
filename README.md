@@ -1,6 +1,6 @@
 # THEM Verification
 
-**当前版本 1.1.1** · [自动发布与恢复](docs/release.md)
+**当前版本 1.2.0** · [自动发布与恢复](docs/release.md)
 
 补齐边界用例，分析静态告警与固件内存占用。
 
